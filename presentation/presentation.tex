@@ -1,0 +1,266 @@
+% Présentation client (MATISA) -- analyse de menaces de la R21
+% Compiler depuis ce dossier : latexmk -pdf presentation.tex
+%
+% \aremplir{...}         texte à remplacer (surligné en jaune)
+% \source{...}           rappel du chapitre du rapport à résumer
+% \figurevide{h}{...}    emplacement de figure, à remplacer par \includegraphics
+% \note{...}             notes de l'orateur
+\documentclass[aspectratio=169,11pt,t,french]{beamer}
+\usepackage{babel}
+\graphicspath{{../images/}}
+\usetheme{r21}
+
+%\consignesfalse                        % version finale : masque les rappels \source
+%\setbeameroption{show notes}           % affiche les notes de l'orateur
+
+\title{Analyse de menaces de la R21}
+\subtitle{Présentation des résultats -- CSI-1}
+\author{Mathieu Corboz, Nicolas Philipp, Asia Picasso}
+\contacts{Encadrants HES-SO~: Jean-Marc Bost, Sergio Alves Domingues}
+\date{\aremplir{14 janvier 2027}}
+\renewcommand{\piedtexte}{CSI-1 -- Analyse de menaces de la R21 -- Confidentiel}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Déroulé}
+  \tableofcontents
+  % Mathieu 1 et 2, Nicolas 3 et 4, Asia 5 et 6
+\end{frame}
+
+% ==========================================================================
+\section{Contexte et mandat} % rester tres bref
+
+\begin{frame}{Objectif du mandat}
+  \begin{itemize}\setlength{\itemsep}{0.9em}
+    \item \alert{Besoin de MATISA}~: \aremplir{conformité CRA, conformité de type préservée}
+    \item \alert{Échéance}~: \aremplir{date d'application du CRA}
+    \item \alert{Objectifs de CSI-1}~: \aremplir{objectifs du semestre}
+  \end{itemize}
+  \source{introduction, section «~Objectif du mandat~»}
+\end{frame}
+
+\begin{frame}{Les trois priorités de MATISA}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      \begin{block}{\strut Contrôle d'accès}
+        \aremplir{Enjeu pour la R21}\\[0.6em]
+        \aremplir{Exigences CRA}
+      \end{block}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{block}{\strut Continuité}
+        \aremplir{Enjeu pour la R21}\\[0.6em]
+        \aremplir{Exigences CRA}
+      \end{block}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{block}{\strut Journalisation}
+        \aremplir{Enjeu pour la R21}\\[0.6em]
+        \aremplir{Exigences CRA}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \source{contexte, section «~Priorités de MATISA~»}
+\end{frame}
+
+\begin{frame}{Périmètre de l'analyse}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \alert{Inclus}
+      \begin{itemize}
+        \item \aremplir{équipements et réseaux}
+        \item \aremplir{points d'entrée}
+        \item \aremplir{accès physiques}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \alert{Exclu}
+      \begin{itemize}
+        \item \aremplir{équipements exclus}
+        \item \aremplir{données hors de la machine}
+        \item \aremplir{autres machines}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \source{périmètre}
+\end{frame}
+
+% ==========================================================================
+\section{La R21 aujourd'hui}
+
+\begin{frame}{Infrastructure embarquée}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \figurevide{4.6cm}{Schéma simplifié~: réseaux, automates, routeur\\(production de l'équipe uniquement)}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}
+        \item \aremplir{Réseaux présents}
+        \item \aremplir{Point de passage critique}
+        \item \aremplir{Protection des échanges}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \source{infrastructure actuelle}
+\end{frame}
+
+\begin{frame}{Circulation des données}
+  \centering
+  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{DFD_v3.drawio.png}
+  \note{Ne pas parcourir tous les flux : montrer les entrées externes, puis la zone Safety.}
+\end{frame}
+
+\begin{frame}{Données les plus sensibles}
+  \begin{tabularx}{\textwidth}{@{}lXcccc@{}}
+    \toprule
+    Flux & Données & C & I & A & T\\
+    \midrule
+    \aremplir{Fxx} & \aremplir{données échangées} & \aremplir{0} & \aremplir{0} & \aremplir{0} & \aremplir{0}\\
+    \aremplir{Fxx} & \aremplir{données échangées} & \aremplir{0} & \aremplir{0} & \aremplir{0} & \aremplir{0}\\
+    \aremplir{Fxx} & \aremplir{données échangées} & \aremplir{0} & \aremplir{0} & \aremplir{0} & \aremplir{0}\\
+    \bottomrule
+  \end{tabularx}
+
+  \medskip
+  {\footnotesize C~: confidentialité, I~: intégrité, A~: disponibilité, T~: traçabilité. De 0 (négligeable) à 3 (élevé).}
+  \source{données traitées, section «~Classification des données~»}
+\end{frame}
+
+% ==========================================================================
+\section{Menaces} % démarche suivie
+
+\begin{frame}{Méthode d'analyse}
+  \begin{enumerate}\setlength{\itemsep}{0.9em}
+    \item \alert{Modéliser}~: \aremplir{inventaire et DFD}
+    \item \alert{Identifier}~: \aremplir{menaces STRIDE}
+    \item \alert{Évaluer}~: \aremplir{vraisemblance et impact}
+    \item \alert{Retenir}~: \aremplir{critère de sélection, nombre de menaces retenues}
+  \end{enumerate}
+  \source{analyse des menaces}
+\end{frame}
+
+\begin{frame}{Menaces principales}
+  \begin{tabularx}{\textwidth}{@{}lXXl@{}}
+    \toprule
+    Menace & Élément touché & Conséquence & Risque\\
+    \midrule
+    \aremplir{Menace 1} & \aremplir{composant ou flux} & \aremplir{effet concret} & \aremplir{niveau}\\
+    \aremplir{Menace 2} & \aremplir{composant ou flux} & \aremplir{effet concret} & \aremplir{niveau}\\
+    \aremplir{Menace 3} & \aremplir{composant ou flux} & \aremplir{effet concret} & \aremplir{niveau}\\
+    \aremplir{Menace 4} & \aremplir{composant ou flux} & \aremplir{effet concret} & \aremplir{niveau}\\
+    \bottomrule
+  \end{tabularx}
+  \source{analyse des menaces}
+\end{frame}
+
+% À dupliquer pour chaque menace qui mérite d'être détaillée
+\begin{frame}{\aremplir{Menace 1~: titre du scénario}}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \figurevide{4.6cm}{Chemin d'attaque\\(extrait du DFD)}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}
+        \item \alert{Accès requis}~: \aremplir{condition}
+        \item \alert{Scénario}~: \aremplir{étapes}
+        \item \alert{Conséquence}~: \aremplir{personnes, voie}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \source{analyse des menaces, section «~Menaces à l'échelle de la R21~»}
+\end{frame}
+
+% ==========================================================================
+\section{Mesures proposées} % mitigations plus globales et pourquoi
+
+\begin{frame}{Mesures recommandées}
+  \begin{tabularx}{\textwidth}{@{}lXll@{}}
+    \toprule
+    Mesure & Menace couverte & Effort & Homologation\\
+    \midrule
+    \aremplir{Mesure 1} & \aremplir{menace} & \aremplir{effort} & \aremplir{oui / non}\\
+    \aremplir{Mesure 2} & \aremplir{menace} & \aremplir{effort} & \aremplir{oui / non}\\
+    \aremplir{Mesure 3} & \aremplir{menace} & \aremplir{effort} & \aremplir{oui / non}\\
+    \bottomrule
+  \end{tabularx}
+
+  \medskip
+  {\footnotesize Homologation~: la mesure risque-t-elle d'affecter la conformité de type~?}
+  \source{proposition de mitigations}
+\end{frame}
+
+% À dupliquer pour chaque mesure à détailler
+\begin{frame}{\aremplir{Mesure 1~: titre}}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \alert{Aujourd'hui}\\[0.5em]
+      \figurevide{3.8cm}{Situation actuelle}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \alert{Proposition}\\[0.5em]
+      \figurevide{3.8cm}{Situation cible}
+    \end{column}
+  \end{columns}
+  \source{proposition de mitigations}
+\end{frame}
+
+% ==========================================================================
+\section{Suite du projet}
+\begin{frame}{Semestre 2}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \alert{Décisions attendues de MATISA}
+      \begin{itemize}
+        \item \aremplir{décision 1}
+        \item \aremplir{décision 2}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \alert{Prévu pour CSI-2}
+      \begin{itemize}
+        \item \aremplir{travail 1}
+        \item \aremplir{travail 2}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \source{conclusion}
+\end{frame}
+
+% ==========================================================================
+\section{Conclusion}
+
+\begin{frame}{Limites de l'analyse}
+  \begin{itemize}\setlength{\itemsep}{0.9em}
+    \item \aremplir{Modèle d'attaquant retenu}
+    \item \aremplir{Contraintes d'homologation}
+    \item \aremplir{Points restant à confirmer}
+  \end{itemize}
+  \source{conclusion}
+\end{frame}
+
+\begin{frame}[plain]
+  \vfill
+  {\Huge\bfseries Questions\par}
+  \vfill
+  \includegraphics[width=\textwidth]{r21}
+\end{frame}
+
+% ==========================================================================
+% Pages de réserve pour les questions (numérotation séparée)
+\appendix
+
+\begin{frame}{Annexe~: classification complète des flux}
+  \figurevide{5cm}{Tableau CIAT des flux F01 à F11}
+  \source{données traitées, section «~Classification par flux~»}
+\end{frame}
+
+\begin{frame}{Annexe~: exigences du CRA}
+  \figurevide{5cm}{Exigences essentielles et couverture par les mesures proposées}
+  \source{annexe «~Exigences de cybersécurité du CRA~»}
+\end{frame}
+
+\end{document}

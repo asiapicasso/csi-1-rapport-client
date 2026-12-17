@@ -1,0 +1,98 @@
+% Thème Beamer de la présentation R21 (couleurs MATISA : jaune, anthracite)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemer21}[2026/12/17 Theme presentation R21]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[sfdefault,lining]{FiraSans}
+\RequirePackage{tikz}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{appendixnumberbeamer}
+
+% --- Couleurs -------------------------------------------------------------
+\definecolor{r21jaune}{HTML}{F9DB0F}
+\definecolor{r21noir}{HTML}{2B2B2B}
+\definecolor{r21gris}{HTML}{6B6B6B}
+\definecolor{r21clair}{HTML}{F3F3F1}
+
+\setbeamercolor{normal text}{fg=r21noir,bg=white}
+\setbeamercolor{structure}{fg=r21noir}
+\setbeamercolor{alerted text}{fg=r21noir}
+\setbeamercolor{frametitle}{fg=r21noir,bg=white}
+\setbeamercolor{block title}{fg=r21noir,bg=r21clair}
+\setbeamercolor{block body}{fg=r21noir,bg=r21clair}
+\setbeamercolor{pied}{fg=r21gris}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{alerted text}{series=\bfseries}
+
+% --- Mise en page ---------------------------------------------------------
+\setbeamersize{text margin left=1cm,text margin right=1cm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{--}
+\setbeamertemplate{caption}{\insertcaption}
+\setbeamertemplate{section in toc}{%
+  \makebox[1.2em][l]{\bfseries\inserttocsectionnumber}\inserttocsection\par\vspace{1.2ex}}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{0.45cm}%
+  \begin{minipage}[c]{0.84\textwidth}\raggedright\insertframetitle\end{minipage}%
+  %\hfill\raisebox{-0.5\height}{\includegraphics[height=0.55cm]{matisa}}%
+  \par\vspace{0.45cm}%
+}
+
+\newcommand{\piedtexte}{}
+\setbeamertemplate{footline}{%
+  \usebeamercolor[fg]{pied}\scriptsize
+  \hspace*{1cm}\piedtexte\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace*{1cm}%
+  \vspace{0.35cm}%
+}
+
+% Page de titre : logos, titre, équipe, machine en pied de page
+\newcommand{\contacts}[1]{\def\insertcontacts{#1}}
+\contacts{}
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south,inner sep=0pt] at (current page.south)
+      {\includegraphics[width=\paperwidth]{r21}};
+    \node[anchor=north west,inner sep=0pt] at ([xshift=1cm,yshift=-0.8cm]current page.north west)
+      {\includegraphics[height=0.55cm]{mse-full-black}};
+    \node[anchor=north east,inner sep=0pt] at ([xshift=-1cm,yshift=-0.6cm]current page.north east)
+      {\includegraphics[height=0.95cm]{matisa}};
+    \node[anchor=north west,inner sep=0pt,text width=\paperwidth-2cm,align=left]
+      at ([xshift=1cm,yshift=-1.95cm]current page.north west)
+      {{\LARGE\bfseries\inserttitle\par}\vspace{0.12cm}%
+       {\large\insertsubtitle\par}\vspace{0.28cm}%
+       {\footnotesize\insertauthor\par}\vspace{0.06cm}%
+       {\footnotesize\color{r21gris}\insertcontacts\par\vspace{0.06cm}\insertdate}};
+  \end{tikzpicture}%
+}
+
+% Intercalaire automatique à chaque \section
+\AtBeginSection[]{%
+  {\setbeamercolor{background canvas}{bg=r21jaune}%
+   \begin{frame}[plain,noframenumbering]
+     \vfill{\Huge\bfseries\insertsection\par}\vfill
+   \end{frame}}%
+}
+
+% --- Commandes du template ------------------------------------------------
+\newif\ifconsignes \consignestrue
+
+% \aremplir{consigne} : texte à remplacer (surligné en jaune)
+\newcommand{\aremplir}[1]{{\fboxsep=1.5pt\colorbox{r21jaune!45}{\strut#1}}}
+
+% \source{chapitre} : où trouver le contenu dans le rapport ; masqué par \consignesfalse
+\newcommand{\source}[1]{\ifconsignes
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west,inner sep=0pt,font=\scriptsize,text=r21gris]
+      at ([xshift=1cm,yshift=0.85cm]current page.south west) {Source dans le rapport~: #1};
+  \end{tikzpicture}\fi}
+
+% \figurevide{hauteur}{description} : emplacement d'une figure à insérer
+\newcommand{\figurevide}[2]{%
+  \begin{tikzpicture}
+    \node[draw=r21gris,dashed,fill=r21clair,minimum width=\linewidth-1pt,minimum height=#1,
+          text width=0.8\linewidth,align=center,inner sep=0pt]{\color{r21gris}#2};
+  \end{tikzpicture}}
