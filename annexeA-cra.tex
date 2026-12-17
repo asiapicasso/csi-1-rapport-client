@@ -1,0 +1,45 @@
+Cette annexe récapitule les exigences du \gls{cra} (Annexe~I du Règlement (UE) 2024/2847)\cite{cra_2024} et sa classification des produits (Annexes~III et IV). Les trois items en \textbf{gras} sont les priorités de MATISA.
+
+\section{Exigences essentielles (Annexe~I)}
+
+\subsection{Partie~I --- Propriétés du produit}
+
+Le produit est conçu, développé et produit pour assurer un niveau de cybersécurité adapté au risque~; le cas échéant, il doit~:
+\begin{enumerate}
+  \item être mis sur le marché sans vulnérabilité exploitable connue ;
+  \item proposer une configuration par défaut sécurisée, réinitialisable ;
+  \item permettre la correction des vulnérabilités par mises à jour (y compris automatiques, avec report possible) ;
+  \item \textbf{protéger contre l'accès non autorisé} par des mécanismes adaptés -- authentification, gestion des identités et des accès -- et signaler les tentatives d'accès (I(2)(d)) ;
+  \item protéger la confidentialité des données (chiffrement au repos et en transit) ;
+  \item protéger l'intégrité des données, commandes, programmes et configurations ;
+  \item limiter les données traitées à ce qui est nécessaire (minimisation) ;
+  \item \textbf{protéger la disponibilité des fonctions essentielles}, y compris après incident, par la résilience et la mitigation des dénis de service (I(2)(h)) ;
+  \item limiter l'impact sur la disponibilité d'autres systèmes ou réseaux ;
+  \item réduire la surface d'attaque (notamment les interfaces extérieures) ;
+  \item limiter l'impact d'un incident par des mécanismes de mitigation ;
+  \item \textbf{enregistrer et suivre les activités internes pertinentes} -- accès ou modification de données, de services ou de fonctions -- avec possibilité de désactivation par l'utilisateur (I(2)(l)) ;
+  \item permettre la suppression sécurisée et définitive des données et réglages.
+\end{enumerate}
+
+\subsection{Partie~II --- Gestion des vulnérabilités}
+
+Le fabricant doit~:
+\begin{enumerate}
+  \item identifier et documenter les vulnérabilités et les composants du produit, dont un \gls{sbom} au format lisible par machine~;
+  \item corriger les vulnérabilités sans délai, par des mises à jour de sécurité (distinctes, le cas échéant, des mises à jour de fonctionnalité)~;
+  \item réaliser des tests et revues de sécurité réguliers~;
+  \item publier l'information sur les vulnérabilités corrigées (description, sévérité, remédiation)~;
+  \item mettre en place une politique de divulgation coordonnée (\gls{cvd})~;
+  \item faciliter le signalement (adresse de contact pour les vulnérabilités)~;
+  \item assurer la distribution sécurisée, et le cas échéant automatique, des mises à jour~;
+  \item diffuser les mises à jour disponibles sans délai et gratuitement.
+\end{enumerate}
+
+\section{Classification des produits (Annexes~III et IV)}
+
+\begin{itemize}
+  \item \textbf{Produit standard} --- non listé.
+  \item \textbf{Produit important, classe~I} --- 19~catégories, dont \emph{routers, modems, switches} (1.12).
+  \item \textbf{Produit important, classe~II} --- 4~catégories (pare-feux, systèmes de détection/prévention d'intrusion, microprocesseurs et microcontrôleurs résistants à la manipulation), soumise à une évaluation plus stricte.
+  \item \textbf{Produit critique} --- 3~catégories (boîtiers de sécurité, passerelles de compteurs intelligents, cartes à puce / éléments sécurisés).
+\end{itemize}

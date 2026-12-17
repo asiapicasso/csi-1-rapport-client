@@ -1,0 +1,58 @@
+
+\todo[author=gaby,inline]{todo proposition de mitigations}
+
+% NB faire une intro de l'accès physique de la machine, clé et machine non surveillée
+
+\section{Mitigation globale à la R21}
+Les mesures ci-dessous répondent aux menaces transversales décrites
+à la section~\ref{sec:menaces-transversales}. Elles portent sur
+l'accès aux équipements embarqués, le suivi des vulnérabilités
+et l'isolement des fonctions de sécurité.
+
+\subsection{Protection des accès physiques}
+\label{sec:mitigation-acces-physique}
+
+Limiter l'accès aux armoires et aux raccordements de maintenance
+aux personnes autorisées. Pour les armoires qui donnent accès
+aux automates ou au réseau embarqué, prévoir des clés propres
+à chaque machine et assurer le suivi de leur remise et de leur
+restitution. La protection doit aussi couvrir les périodes de
+stationnement, notamment par le contrôle des accès et la
+surveillance des lieux de stockage, y compris les hangars.
+
+\subsection{Suivi des vulnérabilités et des mises à jour}
+\label{sec:mitigation-mises-a-jour}
+
+Tenir à jour, pour chaque machine, l'inventaire des matériels,
+des versions de firmware et des dépendances logicielles. Comparer
+régulièrement cet inventaire aux avis de sécurité des fabricants
+pour identifier les machines concernées et déterminer si le
+service affecté est utilisé.
+
+Lorsqu'une vulnérabilité s'applique, informer les clients concernés
+et leur communiquer le correctif disponible ou la mesure provisoire
+à appliquer. Valider les mises à jour avant leur déploiement,
+notamment sur les équipements associés aux fonctions de sécurité,
+et consigner la version effectivement installée.
+
+\subsection{Séparation du réseau de sécurité}
+\label{sec:mitigation-separation-reseau}
+
+Placer l'automate HIMA F35 et les équipements qui participent
+aux fonctions de sécurité sur un segment réseau dédié. Ce segment
+doit rester inaccessible directement depuis le VPN et depuis les
+segments joignables par le routeur NetModule. La séparation doit
+être assurée par des équipements et des règles de filtrage
+indépendants du NetModule, afin de rester effective si le routeur
+est compromis.
+
+Limiter les échanges avec le réseau de travail aux informations
+nécessaires. Les états transmis à l'automate de travail par le
+flux \texttt{F07} peuvent être relayés en lecture seule par une
+passerelle dédiée. L'administration du HIMA F35 doit passer par
+un accès local contrôlé.
+
+La validation doit confirmer que le HIMA F35 reste inaccessible
+depuis les réseaux exposés, que les remontées d'état nécessaires
+restent disponibles et qu'une perte du VPN ou de la passerelle
+n'altère pas le fonctionnement des fonctions de sécurité.

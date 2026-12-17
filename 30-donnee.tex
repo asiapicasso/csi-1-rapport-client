@@ -1,0 +1,134 @@
+\label{chap:donnees}
+
+Ce chapitre recense les données qui circulent sur la R21, les regroupe par fonction et les classe selon leur sensibilité. Cette classification sert ensuite à pondérer l'impact des menaces. L'inventaire a été établi à partir de la documentation technique de la machine et complété, flux par flux, avec MATISA.
+La classification a été établie avec MATISA et validée par elle.
+% Validation écrite : notes CIAT de F01 à F11 fournies par MATISA (courriel d'O. Paravicini du 17.11.2026) ; F03a/F03b (1,3,3,2) et reste du DFD confirmés par courriel du 23.11.2026 (« le DFD est OK de notre côté »).
+
+\section{Aperçu}
+
+La R21 traite essentiellement des données techniques~: états et mesures de la machine, consignes de travail, informations de sécurité fonctionnelle, données du moteur et données de localisation.
+
+Trois constats structurent l'inventaire~:
+\begin{itemize}
+  \item \textbf{Les données sont échangées, peu sont conservées.} Le seul stockage embarqué est celui de l'enregistreur MEDAL~RT, qui historise des valeurs horodatées (données temporelles) et les transmet au MCO, la plateforme cloud de consultation des données des machines, dès qu'une connexion est disponible. Il ne conserve pas de journaux applicatifs. Ces données sont consultées dans le MCO~; elles ne sont pas affichées sur la machine.
+  \item \textbf{Les configurations ne remontent pas.} Les programmes et paramètres des automates ne sont pas transmis par les flux décrits ici~; ils sont modifiés au moyen des logiciels d'ingénierie de chaque automate.
+  \item \textbf{Les échanges internes reposent sur des tables.} La majorité des flux utilise Modbus/TCP, qui fonctionne par lecture et écriture de tables de registres, certaines en lecture seule, d'autres en lecture et écriture.
+\end{itemize}
+
+Les flux sont identifiés de F01 à F12, selon la numérotation du \gls{dfd} (chapitre~\ref{chap:dfd}). Le numéro F04 n'est pas attribué. Les flux F12a et F12b désignent les interactions de l'opérateur avec les écrans~: ils ne transportent pas de données sur un réseau et ne sont pas classés ici.
+
+\section{Groupement des données}
+
+Les flux sont regroupés en six ensembles fonctionnels (tableau~\ref{tab:groupement}). Un même flux peut appartenir à plusieurs groupes lorsqu'il sert plusieurs fonctions.
+
+\begin{table}[htbp]
+\centering
+\caption{Groupement des données par fonction.}
+\label{tab:groupement}
+\begin{tabularx}{\textwidth}{llX}
+\hline
+Groupe & Intitulé & Flux\\
+\hline
+G1 & Réseau et accès distant & F01, F02\\
+G2 & Supervision et diagnostic & F01, F02, F03, F05, F06, F08, F09b, F10b\\
+G3 & Sécurité fonctionnelle & F07, F09a, F09b\\
+G4 & Commande machine & F07, F10a, F10b\\
+G5 & Administration, maintenance et interventions techniques & F02, F03, F05, F09b, F10b\\
+G6 & Chaîne moteur et données J1939 & F06, F08, F11\\
+\hline
+\end{tabularx}
+\end{table}
+
+L'inventaire détaillé des flux (extrémités, mode d'accès, groupes et justification de la classification) figure en annexe~\ref{ann:flux}.
+
+\section{Classification des données}
+
+\subsection{Critères}
+
+Chaque flux est évalué selon quatre critères (\gls{ciat}), en considérant le dommage causé par~:
+\begin{itemize}
+  \item \textbf{C --- Confidentialité}~: la divulgation ou le vol des données~;
+  \item \textbf{I --- Intégrité}~: la falsification des données~;
+  \item \textbf{A --- Disponibilité}~: l'impossibilité d'accéder aux données~;
+  \item \textbf{T --- Traçabilité}~: l'impossibilité de prouver un fait lié aux données.
+\end{itemize}
+
+Chaque critère est noté de 0 à 3~:
+\begin{itemize}
+  \item \textbf{0 --- Négligeable}~: la violation du critère n'a aucun impact perceptible~;
+  \item \textbf{1 --- Faible}~: elle affecte indirectement certains éléments critiques~;
+  \item \textbf{2 --- Modéré}~: elle affecte certains éléments critiques, avec des conséquences globalement mineures~;
+  \item \textbf{3 --- Élevé}~: elle affecte certains éléments critiques, avec au moins une conséquence majeure.
+\end{itemize}
+
+\subsection{Classification par flux}
+
+Le tableau~\ref{tab:ciat} présente, pour chaque flux, les données échangées, le chiffrement du canal et la note attribuée à chaque critère.
+
+\begin{table}[htbp]
+\centering
+\caption{Classification \gls{ciat} des flux de données.}
+\label{tab:ciat}
+\small
+\begin{tabularx}{\textwidth}{lXccccc}
+\hline
+Flux & Données échangées & Chiffré & C & I & A & T\\
+\hline
+F01  & Données temporelles historisées par le MEDAL~RT & Non & 1 & 2 & 1 & 2\\
+F02a & Localisation GPS, télémétrie, alarmes et diagnostics transmis au MCO & Oui & 2 & 2 & 2 & 2\\
+F02b & Télémaintenance (consultation de journaux, opérations de configuration)~: SSH, requêtes et réponses, fichiers transférés & Oui & 2 & 2 & 2 & 2\\
+F03a & Mesures des détecteurs d'obstacles & Non & 1 & 3 & 3 & 2\\
+F03b & Indications de détection d'obstacle transmises à l'automate de travail & Non & 1 & 3 & 3 & 2\\
+F05  & États, mesures, consignes, étapes, alarmes, production, recettes et maintenance (env. 200~variables) & Non & 1 & 2 & 1 & 2\\
+F06  & État du moteur, vitesse, couple, grandeurs électriques, température, défauts et compteurs & Non & 1 & 2 & 1 & 2\\
+F07  & Informations d'urgence et avertissements de l'automate de sécurité (env. 40~variables) & Non & 1 & 2 & 2 & 2\\
+F08  & Données du moteur relayées vers l'écran~: températures, pression et niveau d'huile, heures, batterie, vitesse, carburant & Non & 1 & 2 & 2 & 2\\
+F09a & Entrées et sorties de sécurité~: arrêts d'urgence, capteurs sûrs, contacteurs, \gls{sto}, diagnostics & Non & 1 & 3 & 3 & 2\\
+F09b & États, alarmes et diagnostics de sécurité~; acquittements et réarmements autorisés & Non & 1 & 3 & 3 & 2\\
+F10a & Entrées et sorties déportées~: env. 650~signaux numériques et 250~analogiques, diagnostics & Non & 1 & 3 & 3 & 2\\
+F10b & Affichage~: états machine, mesures, consignes, alarmes, production, recettes et maintenance & Non & 1 & 2 & 2 & 2\\
+F11  & Données du moteur acquises auprès de l'\gls{ecu} & Non & 1 & 2 & 1 & 2\\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Points clés}
+
+\paragraph{Confidentialité.} Aucune donnée interne n'est jugée sensible en confidentialité (C\,=\,1)~: il s'agit de valeurs techniques sans intérêt hors de leur contexte. Seuls les flux sortants (F02a, F02b) atteignent le niveau~2, car ils exposent hors de la machine sa localisation, sa télémétrie et les sessions de télémaintenance.
+
+\paragraph{Flux d'affichage.} Les flux F08 et F10b alimentent uniquement les écrans~: les données qu'ils transportent ne sont pas utilisées par la logique de l'automate de travail, et aucune consigne ne remonte de l'écran vers l'automate par F10b. Une donnée fausse peut tromper l'opérateur, sans commander directement la machine.
+
+\paragraph{Intégrité et disponibilité.} Les flux les plus critiques (I\,=\,3, A\,=\,3) sont ceux dont dépendent la sécurité fonctionnelle et la commande de la machine~:
+\begin{itemize}
+  \item \textbf{F09a et F09b}~: les données de sécurité doivent être exactes et disponibles, et les acquittements ou réarmements ne doivent pas pouvoir être falsifiés~;
+  \item \textbf{F10a}~: ces entrées et sorties commandent ou conditionnent directement le travail de la machine~;
+  \item \textbf{F03a et F03b}~: une donnée altérée ou absente peut empêcher ou retarder le signalement d'un obstacle ou d'une personne sur la voie.
+\end{itemize}
+À l'inverse, les flux d'historisation et de diagnostic (F01, F05, F06, F11) tolèrent une interruption~: leur perte retarde l'export ou l'analyse des données, sans perturber le fonctionnement des automates.
+
+\paragraph{Statut de la détection d'obstacles.} Le système \gls{ods} est un système d'information et non une fonction de sécurité~: il signale un obstacle au pilote, sans agir sur les mouvements de la machine, et le pilote reste responsable de la conduite. Les flux F03a et F03b conservent néanmoins une note élevée~: une falsification --- masquage d'un obstacle réel, ou alarmes permanentes conduisant le pilote à ignorer le système --- peut retarder la détection d'une personne sur la voie.
+
+% F03a/F03b : notes (1,3,3,2) confirmées par MATISA le 23.11.2026 ; précision du 26.11.2026 (système indicatif, hors safety) intégrée au texte, notes inchangées.
+
+\paragraph{Traçabilité.} Tous les flux sont notés~2~: il n'est pas nécessaire d'historiser chaque échange cyclique, mais les événements significatifs (changements d'état, défauts, pertes de communication, acquittements, réarmements) doivent pouvoir être retracés et, pour les actions de sécurité, attribués à une interface ou à un utilisateur. Ce besoin rejoint directement la priorité de journalisation exprimée par MATISA.
+
+\paragraph{Chiffrement.} Seuls les flux sortants F02a et F02b, établis par le routeur, sont chiffrés. Tous les flux internes circulent en clair et sans authentification~:
+\begin{itemize}
+  \item \textbf{Modbus/TCP} ne prévoit ni chiffrement ni authentification~;
+  \item \textbf{EtherNet/IP} (F03a) est utilisé sans son extension CIP~Security~;
+  \item \textbf{SafeEthernet} (F09a) garantit la sûreté et la disponibilité des échanges de sécurité, mais pas leur confidentialité~;
+  \item \textbf{CAN/J1939} (F11) ne comporte aucun mécanisme de sécurité.
+\end{itemize}
+La protection des données internes repose donc entièrement sur le cloisonnement physique de la machine et sur le filtrage assuré par le routeur.
+
+\paragraph{Accès distants.} Les données transmises au MCO (F02a) sont cloisonnées par catégorie d'utilisateurs~: un client ne voit que ses propres machines, un distributeur ou une filiale celles dont il assure le support, et MATISA l'ensemble du parc. Pour la télémaintenance (F02b), le tunnel \gls{vpn} est chiffré et les sessions SSH y ajoutent leur propre chiffrement. Les routeurs de plusieurs machines peuvent toutefois être rattachés à un même espace \gls{vpn} (\emph{tenant})~: des communications entre machines d'un même espace sont alors possibles, ce qui étend la surface d'exposition d'une machine au-delà de sa propre liaison.
+
+\section{Points ouverts}
+
+Certaines informations restent à confirmer par MATISA~:
+\begin{itemize}
+  \item F01~: le protocole applicatif utilisé entre le MEDAL~RT et le routeur~;
+  \item F02a~: la nature d'éventuelles commandes ou mises à jour descendantes depuis le MCO~;
+  \item F09a, F09b~: le volume de données échangées~;
+  \item F11~: les échanges éventuels autres que la lecture des données du moteur.
+\end{itemize}

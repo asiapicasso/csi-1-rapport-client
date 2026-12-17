@@ -1,0 +1,31 @@
+% Introduction
+
+Ce rapport présente l'analyse de menaces de la régaleuse R21 de MATISA Matériel Industriel S.A., réalisée dans la perspective de sa mise en conformité avec le \gls{cra}. Il décrit l'existant (infrastructure, données, flux), identifie les menaces qui pèsent sur la machine et propose des pistes de mitigation.
+
+\section{Cadre du projet}
+
+Le projet s'inscrit dans le module \emph{Cyber Security Immersion} (CSI) du Master of Science in Engineering de la HES-SO. Ce module place une équipe d'étudiant·es face à un mandat réel, confié par une entreprise partenaire, et s'étend sur trois semestres. Le présent rapport clôt le premier d'entre eux (CSI-1, semestre d'automne 2026), consacré à l'analyse de l'existant, à la modélisation des menaces et à l'identification des mesures à étudier par la suite.
+
+Le travail a été mené à distance, à partir de la réunion de lancement du 1\textsuperscript{er}~octobre 2026, au rythme d'une séance hebdomadaire avec les référents de MATISA, sur la base de la documentation technique transmise par l'entreprise. Les informations échangées sont couvertes par un accord de confidentialité.
+
+\section{MATISA}
+
+MATISA conçoit et fabrique à Crissier des machines de construction et d'entretien des voies ferrées, notamment des bourreuses et des régaleuses. Environ 90\,\% de sa production est exportée, l'Europe constituant son premier marché\cite{csi_kickoff_2026}.
+
+La R21 est une régaleuse~: elle répartit et profile le ballast autour des rails afin de garantir la stabilité de la voie. Elle partage avec les autres machines de la gamme une même base matérielle d'automatisme et d'accès distant, ce qui rend les résultats de l'analyse en grande partie transposables.
+
+\section{Objectif du mandat}
+
+Le \gls{cra} s'appliquera pleinement aux produits mis sur le marché de l'\gls{ue} à partir du 11~décembre 2027. Pour MATISA, s'y conformer est une condition d'accès à son principal marché. Le besoin exprimé est le suivant~: rapprocher la R21 de la conformité au \gls{cra} en limitant les modifications apportées à la machine, afin de préserver sa conformité de type, et sans compromettre la sécurité des personnes ni la capacité à dégager la voie\cite{csi_fiche_projet_2026}.
+
+Les objectifs de ce premier semestre en découlent~:
+\begin{itemize}
+  \item établir l'état de l'existant~: composants, réseaux, données et flux de la R21~;
+  \item modéliser les menaces selon la méthode STRIDE et en évaluer l'impact~;
+  \item proposer des mitigations pour les risques principaux~;
+  \item préparer la suite du projet (CSI-2).
+\end{itemize}
+
+\section{Structure du rapport}
+
+Le chapitre~\ref{chap:contexte} présente le contexte réglementaire et les contraintes propres à MATISA. Le périmètre de l'analyse est ensuite délimité, puis l'existant est décrit en trois temps~: l'infrastructure de la machine (chapitre~\ref{chap:infra}), les données qu'elle traite (chapitre~\ref{chap:donnees}) et leur circulation, modélisée par un \gls{dfd} (chapitre~\ref{chap:dfd}). Ces éléments servent de base à l'analyse des menaces et aux propositions de mitigation qui terminent le rapport.

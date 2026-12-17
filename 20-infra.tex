@@ -1,0 +1,136 @@
+\label{chap:infra}
+
+Ce chapitre décrit l'infrastructure numérique embarquée sur la R21~: les réseaux présents sur la machine, les composants qui y sont raccordés et les liaisons vers l'extérieur. Il a été établi à partir de la documentation fournie par MATISA --- documentation des schémas électriques de la R21\cite{matisa_schema_2026}, inventaire des équipements\cite{matisa_comparaison_2026} et architecture logique\cite{matisa_archi_2026} --- et des précisions apportées lors des séances de travail. La machine étudiée (n\textsuperscript{o}~47104) étant en cours de construction, l'analyse porte sur sa documentation et non sur un exemplaire en service. Le schéma réseau établi à partir de ces documents, sur lequel repose la description qui suit, a été validé par MATISA.
+% Validation écrite : courriel de MATISA (O. Paravicini) du 23.11.2026 : « le schéma est OK de notre côté ».
+% NB : aucun document interne de MATISA n'est reproduit dans le rapport ; ils sont cités en bibliographie.
+\nocite{matisa_netmodule_config_2026,matisa_tablet_2025,netmodule_nb3701_manual_2026,netmodule_nrsw_rn_2026,hbc_whitepaper_2026}
+
+\section{Schéma global}
+
+Les composants communicants de la R21 et leurs liaisons physiques sont représentés dans la documentation des schémas électriques de la R21, rédigée par MATISA (document n\textsuperscript{o}~47-00-571-10400)\cite{matisa_schema_2026}. Ce document étant confidentiel, ses planches ne sont pas reproduites dans le présent rapport~: il figure parmi les ressources citées en bibliographie. Il a servi de base à l'ensemble du travail, en particulier à l'inventaire des composants présenté ci-dessous, à l'identification des flux de données (chapitre~\ref{chap:donnees}) et à l'élaboration du \gls{dfd} (chapitre~\ref{chap:dfd}). Les composants sont désignés ici par leur repère dans cette documentation et regroupés selon leur emplacement sur la machine.
+
+Les composants se répartissent dans cinq emplacements~:
+\begin{itemize}
+  \item la \textbf{cabine} (1US1), qui contient les deux armoires ci-dessous, les écrans des postes de conduite et de régalage ainsi que la sirène et le détecteur de fumée~;
+  \item la \textbf{Control Box} (1US1~UC2), qui regroupe l'automate de travail, le système de détection d'obstacles et les deux commutateurs Ethernet~;
+  \item l'\textbf{armoire principale} (1US1~UC1), qui regroupe l'automate de sécurité, le routeur, l'enregistreur et la centrale incendie~;
+  \item la \textbf{boîte API} (1UC2), à l'extérieur de la cabine, qui contient des coupleurs d'entrées/sorties déportées~;
+  \item le \textbf{groupe force} (GZ1), équipé de détecteurs d'incendie.
+\end{itemize}
+
+Trois réseaux distincts coexistent~: un réseau Ethernet, qui porte l'essentiel des échanges entre automates, écrans et routeur~; un bus série \gls{can}, dédié à la chaîne moteur~; et un bus série F-Bus, de protocole propriétaire, réservé à la détection incendie. Deux équipements sont raccordés à plus d'un réseau et constituent donc des points de passage~: le routeur, entre le réseau Ethernet et l'extérieur, et les automates de la chaîne moteur, entre le bus \gls{can} et le réseau Ethernet.
+
+\section{Composants}
+
+\subsection{Réseau Ethernet}
+\label{sec:infra-ethernet}
+
+Le réseau Ethernet est organisé en étoile autour d'un commutateur principal (KF501), auquel sont raccordés les automates, les écrans et le routeur. Un second commutateur (KF502) relie les deux \gls{lidar} à l'automate du système de détection d'obstacles. Le tableau~\ref{tab:ethernet} recense les composants raccordés.
+
+\begin{table}[htbp]
+\centering
+\caption{Composants du réseau Ethernet.}
+\label{tab:ethernet}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.5cm}X}
+\hline
+Repère & Composant & Rôle\\
+\hline
+1US1UC2-KF501 & Commutateur & Commutateur principal de la machine\\
+1US1UC2F-KF502 & Commutateur & Commutateur du système de détection d'obstacles\\
+1US1UC2-KF500 & Selectron CPU~833-TG & Automate de travail~: pilote les fonctions de régalage\\
+1US1UC1A-KF9000 & HIMatrix F35 & Automate de sécurité\\
+1US1UC1A-KF9001, 1US1UC1A-KF9002 & HIMatrix F3~DIO~20/8 & Modules d'entrées/sorties de sécurité déportés, rattachés à l'automate de sécurité\\
+1US1UC2F-KF8000 & WAGO PFC200 & Automate du système de détection d'obstacles (\gls{ods})\\
+1US1UC2-KF2000 & WAGO PFC200 & Automate moteur~: relie le bus \gls{can} au réseau Ethernet\\
+1-BX11, 1-BX12 & \gls{lidar} & Détecteurs d'obstacles, à l'avant et à l'arrière\\
+1US1UC1-KK1 & NI cRIO (MEDAL~RT) & Enregistreur~: historise les valeurs de la machine et les transmet au routeur. Il rejoint le réseau Ethernet par le coupleur WAGO du nœud~1 (cabine), lui-même raccordé au commutateur principal\\
+1US1UC1B-KF800 & NetModule NB3701 & Routeur~: seul équipement communiquant avec l'extérieur\\
+1US1UC2-KF600, 1UC2-KF600, 1UC2-KF700 & Coupleurs WAGO 750-364 & Entrées/sorties déportées de l'automate de travail (un nœud en cabine, deux sur la machine)\\
+1US1UC1A-KF1000 & Coupleur WAGO 750-364 & Sorties numériques déportées de l'automate de sécurité, raccordé à la suite des modules KF9001 et KF9002\\
+1US1UH1-PH2, 1US1UH21-PH1 & Écrans & \gls{hmi} de travail~: postes de conduite et de régalage\\
+1US1UC1A-PH9000, 1US1UH11-PH9000 & Écrans & \gls{hmi} de sécurité~: postes de conduite et de régalage\\
+1US1UH24-XG1 & Prise Ethernet (RJ-45) & Prise du poste de travail central auxiliaire, en cabine, raccordée au commutateur principal\\
+\hline
+\end{tabularx}
+\end{table}
+
+% Notes de travail : source = Documentation des schémas électriques (47-00-571-10400),
+% plans « Unipolaire / Ethernet » &ELH/0400 (p. 391 du document, p. 393 du PDF) et &ELH/0401 (p. 392, PDF p. 394),
+% nomenclature &EPB (PDF p. 452--466).
+Quatre caractéristiques de ce réseau sont déterminantes pour la suite de l'analyse~:
+\begin{itemize}
+  \item \textbf{Commutateur commun.} Les équipements de travail, de sécurité, de supervision et le routeur sont physiquement raccordés au même commutateur principal, directement ou par l'intermédiaire d'un autre équipement. Le système de détection d'obstacles dispose de son propre commutateur, lui-même relié au commutateur principal. Ce dernier est un modèle non administrable (Westermo Viper-012)\cite{matisa_comparaison_2026,westermo_viper012_2025}~: il ne permet ni réseaux virtuels (VLAN) ni filtrage par port.
+  \item \textbf{Sous-réseau unique.} Tous les équipements Ethernet de la machine partagent le même sous-réseau, dans lequel les adresses sont attribuées par plages selon la fonction (automatisme, sécurité, supervision). MATISA indique que certains équipements sont séparés sur le plan logique~: cette séparation correspond aux échanges prévus entre équipements, décrits par l'architecture logique\cite{matisa_archi_2026}, et non à un cloisonnement du réseau. Le seul filtrage est celui du pare-feu du routeur, qui n'agit que sur les flux qui le traversent~: par défaut, il bloque les flux issus du réseau des automates, à l'exception notamment de ceux de l'enregistreur\cite{matisa_netmodule_config_2026}.
+  \item \textbf{Aucune protection des échanges internes.} Les communications Ethernet internes à la machine ne sont ni chiffrées ni authentifiées. Seules les communications sortantes du routeur sont chiffrées.
+  \item \textbf{Connectique.} Les liaisons utilisent majoritairement des connecteurs M12, plus résistants aux vibrations que le RJ-45.
+\end{itemize}
+
+L'enregistreur est le seul équipement de la machine assimilable à un ordinateur~: il s'agit d'un contrôleur National Instruments fonctionnant sous Linux. Les autres équipements sont des automates programmables, des coupleurs et des écrans.
+
+\subsection{Bus CAN}
+
+La machine comporte un unique bus \gls{can}, qui transporte les données du moteur au moyen du protocole J1939, standard pour les moteurs industriels. Quatre équipements y sont raccordés~:
+\begin{itemize}
+  \item l'électronique de commande du moteur (\gls{ecu})~;
+  \item l'afficheur du moteur~;
+  \item l'automate moteur WAGO PFC200 (KF2000), qui acquiert les données du moteur et les met à disposition sur le réseau Ethernet~;
+  \item l'automate de travail Selectron (KF500), qui reçoit ces données sans les exploiter ni les retransmettre~: ce raccordement est une réserve pour un usage futur.
+\end{itemize}
+
+Des prises de diagnostic donnant accès au bus \gls{can} sont disponibles à plusieurs endroits de la machine, notamment en cabine et à proximité du moteur. Elles permettent au fournisseur du moteur d'établir un diagnostic approfondi. Ce sont autant de points d'accès physiques au bus.
+
+\subsection{F-Bus}
+
+Le F-Bus interconnecte les composants de détection incendie~: détecteurs de feu et de fumée, sirènes et centrale. Il forme un réseau isolé du réseau Ethernet. Le tableau~\ref{tab:fbus} en recense les composants et les ports (20~ports, dont 19~raccordés).
+
+\begin{table}[htbp]
+\centering
+\caption{Composants du F-Bus (détection incendie).}
+\label{tab:fbus}
+\small
+\begin{tabularx}{\textwidth}{ll>{\raggedright\arraybackslash}p{5cm}X}
+\hline
+Empl. & Repère & Fonction & Ports\\
+\hline
+1GZ1 & KF90  & Détecteur de feu, moteur          & X1, X2 (F-Bus)~; X3 (alimentation)\\
+1GZ1 & KF91  & Détecteur de feu, hydrostat       & X1, X2 (F-Bus)~; X3 (alimentation)\\
+1US1 & BR1   & Détecteur de fumée, cabine avant  & Raccordé à la sirène PJ1\\
+1US1 & PJ1   & Sirène, cabine avant              & X7 (F-Bus)\\
+1UC1 & TA700 & Centrale incendie, alimentation   & X1 (F-Bus)\\
+1UC1 & KF700 & Centrale incendie, unité centrale & X1, X9, X10 (F-Bus)~; X8 (F-Bus, libre)~; X11 (électrique)\\
+1UC1 & KF701 & Centrale incendie, entrées/sorties & X1, X2 (F-Bus)\\
+1UC1 & KF702 & Sirène, machine                   & J2 (F-Bus)~; J1 (boucle de détection linéaire de chaleur, pontée localement)~; J3 (alimentation)~; J4 (sortie sirène)\\
+\hline
+\end{tabularx}
+\end{table}
+
+Un port Ethernet est présent sur l'un des composants de la centrale incendie. Il n'est pas utilisé, mais constitue une interface physiquement accessible à prendre en compte dans l'analyse.
+
+\section{Liaisons vers l'extérieur}
+
+Le routeur NetModule NB3701 (KF800) est le seul équipement de la R21 qui communique avec l'extérieur. Il dispose de trois interfaces radio.
+
+\paragraph{Liaison cellulaire (4G).} Elle porte deux usages distincts~:
+\begin{itemize}
+  \item la \textbf{transmission des données} de la machine vers le MCO, plateforme hébergée dans le cloud (AWS) sur laquelle MATISA, ses distributeurs et ses clients consultent à distance les données des machines~;
+  \item la \textbf{télémaintenance}, par un tunnel \gls{vpn} (OpenVPN) établi entre le routeur et le serveur de la plateforme de gestion des routeurs. Ce tunnel donne accès, pour le diagnostic, à l'ensemble des systèmes raccordés au réseau Ethernet de la machine.
+\end{itemize}
+Le tunnel de télémaintenance n'est pas permanent~: il est activé sur la machine par l'opérateur, au moyen d'un interrupteur, lorsque celui-ci souhaite donner accès à MATISA, et il est désactivé à chaque redémarrage du routeur. Côté MATISA, l'accès n'est possible que depuis le réseau de l'entreprise, pour un nombre restreint de collaborateurs disposant d'un certificat et de droits attribués.
+
+\paragraph{Positionnement (GPS/GLONASS).} Le routeur reçoit la position de la machine, qui est transmise au MCO.
+
+\paragraph{Wi-Fi.} Le routeur fournit un point d'accès Wi-Fi protégé (WPA2/WPA3, nom de réseau masqué, phrase secrète propre à chaque machine). Un appareil qui s'y connecte doit s'appairer auprès d'un service hébergé sur le routeur, au moyen d'un code à usage unique~; le pare-feu ne lui ouvre ensuite que l'accès à l'application de gestion des rapports et à la documentation. Sur la R21, les tablettes servent uniquement à consulter de la documentation et ne sont pas reliées aux systèmes de commande.
+
+Le routeur assure également le filtrage entre ces interfaces et le réseau interne. Il constitue donc à la fois le principal point d'entrée potentiel depuis l'extérieur et la principale barrière de protection de la machine.
+
+La télécommande de la machine n'est pas traitée comme une liaison vers l'extérieur~: elle est considérée comme faisant partie de la machine.
+
+\section{Points non traités}
+
+Trois points de détail n'ont pas été approfondis dans le cadre de ce mandat. Ils sont considérés comme hors périmètre~: l'analyse s'est concentrée sur les éléments nécessaires à l'identification des flux de données et à l'analyse des menaces.
+\begin{itemize}
+  \item \textbf{Nombre de coupleurs de l'automate de travail.} La documentation des schémas électriques recense trois coupleurs rattachés à l'automate de travail, alors que l'architecture logique en mentionne quatre. Cet écart n'a pas été levé~; l'inventaire du tableau~\ref{tab:ethernet} reprend les composants figurant dans les schémas électriques.
+  \item \textbf{Usage de la prise Ethernet XG1.} Cette prise, située en cabine et raccordée au commutateur principal, est recensée comme interface physique du réseau. Son usage et ses conditions d'accès n'ont pas été précisés.
+  \item \textbf{Séparation logique des équipements.} La description donnée à la section~\ref{sec:infra-ethernet} repose sur la lecture des documents fournis (architecture logique, configuration du routeur)~; elle n'a pas fait l'objet d'une confirmation spécifique de MATISA.
+\end{itemize}

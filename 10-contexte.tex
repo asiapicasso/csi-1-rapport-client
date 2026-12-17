@@ -1,0 +1,113 @@
+\label{chap:contexte}
+
+Ce chapitre présente le cadre dans lequel s'inscrit l'analyse~: les clients de MATISA, le règlement auquel la R21 doit se conformer, les priorités exprimées par l'entreprise et les contraintes propres à ses machines. Ces éléments orientent le périmètre retenu et la pondération des menaces dans la suite du rapport.
+
+\section{Client et usage des machines}
+
+MATISA vend ses machines à trois types d'acteurs\cite{csi_kickoff_2026}~:
+\begin{itemize}
+  \item les \textbf{gestionnaires d'infrastructure}, qui entretiennent leur propre réseau et s'intéressent aux données relatives à l'état de la voie~;
+  \item les \textbf{entrepreneurs}, groupes mandatés par les réseaux ferroviaires, pour lesquels le rendement de la machine est déterminant~;
+  \item les \textbf{opérateurs}, qui conduisent et exploitent la machine au quotidien.
+\end{itemize}
+
+Quatorze mois environ séparent la commande d'une machine de sa sortie d'usine. Les modèles actuels, dont la R21, continueront d'être produits pendant plusieurs années.
+
+\section{Cyber Resilience Act}
+
+Le \gls{cra}\cite{cra_2024}, entré en vigueur le 10 décembre 2024, sera principalement applicable à partir du 11 décembre 2027. Certaines dispositions sont toutefois applicables depuis le 11 septembre 2026, notamment celles relatives à la notification des vulnérabilités activement exploitées et des incidents de sécurité graves.
+
+Ce règlement européen vise à renforcer la cybersécurité des produits comportant des éléments numériques et à harmoniser les exigences de cybersécurité au sein des États membres de l'\gls{ue}.
+
+Bien que MATISA soit établie en Suisse, elle est concernée par ce règlement dès lors qu'elle commercialise sur le marché de l'\gls{ue} des machines entrant dans son champ d'application. Elle devra donc respecter les exigences applicables du \gls{cra} afin de continuer à mettre ces produits sur le marché européen.
+
+MATISA a déjà entrepris des démarches pour répondre aux obligations de notification applicables depuis le 11 septembre 2026. Elle a notamment mis en place un mécanisme permettant à ses clients de signaler des incidents de sécurité et des vulnérabilités. Elle a également établi une procédure visant à notifier aux autorités compétentes les vulnérabilités activement exploitées ainsi que les incidents de sécurité graves affectant ses produits, conformément aux exigences du \gls{cra}.
+
+Le \gls{cra} s'articule par ailleurs avec le nouveau règlement européen sur les machines, applicable dès janvier 2027, qui, selon MATISA, reprend déjà une part importante de ces exigences de cybersécurité.
+
+\subsection{Classification du produit}
+
+Le \gls{cra} répartit les produits en quatre catégories, dont dépend la procédure d'évaluation de la conformité~: les produits par défaut, les produits importants de classe~I et de classe~II (annexe~III) et les produits critiques (annexe~IV). Les catégories sont rappelées en annexe~\ref{ann:cra}. La classification de la R21 se détermine en trois étapes.
+
+\paragraph{Applicabilité.} La R21 est un produit comportant des éléments numériques au sens de l'article~2~: elle embarque des automates, un réseau et une liaison de données vers l'extérieur. Elle ne relève d'aucune des exclusions prévues par ce même article (dispositifs médicaux, véhicules à moteur, aviation, équipements marins). Le règlement lui est donc applicable.
+
+\paragraph{Fonction principale.} Selon l'article~7, un produit est \emph{important} lorsque sa fonction principale correspond à l'une des catégories de l'annexe~III. La fonction principale de la R21 est le régalage du ballast~: elle ne correspond à aucune catégorie de l'annexe~III ni de l'annexe~IV.
+
+\paragraph{Composants intégrés.} Plusieurs composants de la R21 relèvent, pris isolément, d'une catégorie de l'annexe~III (tableau~\ref{tab:cra-composants}). L'article~7, paragraphe~1, précise toutefois que l'intégration d'un tel composant ne soumet pas, à elle seule, le produit qui l'intègre aux procédures applicables aux produits importants.
+
+\begin{table}[htbp]
+\centering
+\caption{Composants de la R21 relevant d'une catégorie de l'annexe~III du \gls{cra}.}
+\label{tab:cra-composants}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.6cm}X}
+\hline
+Composant & Catégorie de l'annexe~III\\
+\hline
+Routeur NetModule NB3701 & Classe~I~: routeurs (12), produits assurant une fonction de \gls{vpn} (5). Sa fonction de pare-feu, accessoire, correspond à une catégorie de classe~II (2).\\
+Commutateurs Ethernet & Classe~I~: commutateurs (12)\\
+Enregistreur MEDAL~RT & Classe~I~: systèmes d'exploitation (11), pour le système Linux qu'il embarque\\
+\hline
+\end{tabularx}
+\end{table}
+
+% Classification confirmée par MATISA (O. Paravicini), décembre 2026.
+\paragraph{Conclusion.} La R21 relève de la catégorie par défaut. MATISA partage cette lecture~: la machine est un produit standard, et les composants importants qui y sont intégrés n'en font pas un produit important ou critique. MATISA peut donc en évaluer elle-même la conformité, selon la procédure de contrôle interne (module~A, article~32, paragraphe~1), sans recourir à un organisme notifié. Cette classification n'allège pas les exigences de fond~:
+\begin{itemize}
+  \item les exigences essentielles de l'annexe~I s'appliquent intégralement à la machine, quelle que soit sa catégorie~;
+  \item MATISA doit faire preuve de diligence raisonnable à l'égard des composants tiers qu'elle intègre (article~13, paragraphe~5), afin qu'ils ne compromettent pas la cybersécurité de la machine. Les composants du tableau~\ref{tab:cra-composants}, soumis pour leur propre mise sur le marché à une procédure plus stricte par leurs fabricants, sont aussi ceux qui portent l'essentiel de la protection de la R21.
+\end{itemize}
+
+\subsection{Priorités de MATISA}
+
+Concernant les exigences qui deviendront applicables à partir du 11 décembre 2027, MATISA souhaite que l'analyse se concentre, dans un premier temps, sur trois aspects. Le libellé exact des exigences citées figure en annexe~\ref{ann:cra}.
+
+\paragraph{Contrôle d'accès}
+
+La priorité est la protection contre l'accès non autorisé~: l'exigence (d) en première ligne, complétée par la configuration par défaut sécurisée (b) et la limitation de la surface d'attaque (j). Pour MATISA, cette exigence ne se limite pas aux accès logiques~: elle couvre également l'accès physique à la machine.
+
+\paragraph{Continuité des services}
+
+L'enjeu est la disponibilité des fonctions essentielles, y compris après un incident~: l'exigence (h) en tête, renforcée par la limitation de la surface d'attaque (j) et la réduction de l'impact d'un incident (k). Deux impératifs en découlent pour la R21~: ne jamais mettre en danger les personnes, et pouvoir dégager la machine de la voie en toute circonstance, l'immobilisation d'une voie se chiffrant en milliers de francs par minute.
+
+\paragraph{Journalisation des activités}
+
+Il s'agit de pouvoir retracer les activités internes pertinentes~: l'exigence (l) au cœur, appuyée par la protection des accès (d) et l'intégrité des données (f). L'objectif est de savoir qui a accédé à la machine et ce qui y a été fait, afin de permettre une analyse après incident.
+
+\paragraph{Autres exigences}
+
+Les autres exigences de l'annexe~I du \gls{cra} --- absence de vulnérabilité exploitable connue, mises à jour de sécurité, confidentialité et minimisation des données, suppression sécurisée, ainsi que l'ensemble des obligations de gestion des vulnérabilités (dont le \gls{sbom}) --- restent applicables à MATISA, mais ne font pas l'objet d'une analyse spécifique dans ce mandat. Elles sont récapitulées en annexe~\ref{ann:cra}.
+
+\subsection{Conséquences en cas de manquement}
+
+L'article~64 du \gls{cra} prévoit des amendes administratives, dont les plafonds dépendent de l'obligation enfreinte~:
+\begin{itemize}
+  \item jusqu'à 15~millions d'euros ou 2,5\,\% du chiffre d'affaires annuel mondial, le montant le plus élevé étant retenu, pour le non-respect des exigences essentielles de l'annexe~I et des obligations du fabricant (articles~13 et~14)~;
+  \item jusqu'à 10~millions d'euros ou 2\,\% du chiffre d'affaires pour le non-respect des autres obligations (documentation, marquage, obligations des autres opérateurs économiques)~;
+  \item jusqu'à 5~millions d'euros ou 1\,\% du chiffre d'affaires pour la fourniture d'informations inexactes, incomplètes ou trompeuses aux autorités.
+\end{itemize}
+Le montant tient compte de la nature, de la gravité et de la durée de l'infraction, ainsi que de la taille de l'entreprise. Au-delà des amendes, les autorités de surveillance du marché peuvent exiger la mise en conformité d'un produit, en restreindre la mise à disposition ou en ordonner le retrait~: pour MATISA, le risque principal est la perte de l'accès au marché européen.
+
+\section{Machines à longue durée de vie}
+
+Les machines produites par MATISA ont une durée de vie de plusieurs décennies, ce qui rend certaines obligations du \gls{cra} exigeantes, en particulier la fourniture de mises à jour de sécurité.
+% Durée de vie et période de support : précisions de MATISA (O. Paravicini), décembre 2026.
+
+L'article~13, paragraphe~8, impose au fabricant de définir une période de support d'au moins cinq ans, qui doit refléter la durée pendant laquelle le produit est censé être utilisé. Pour la déterminer, le fabricant peut tenir compte, de manière proportionnée, des attentes raisonnables des utilisateurs, de la nature du produit et de la période de support des composants tiers qu'il intègre. La période retenue doit être communiquée à l'acheteur~: sa définition est donc un choix structurant, qui engage MATISA sur la durée. Pour la R21, MATISA n'a pas encore arrêté la date de fin de support~: compte tenu de la durée de vie de la machine, la période à retenir dépasse largement le minimum de cinq ans.
+
+Deux facteurs allongent encore la période à couvrir. D'une part, un modèle reste en production plusieurs années après sa conception~; d'autre part, la machine intègre des composants tiers (routeur, automates, enregistreur) dont le fabricant reste responsable au sens du \gls{cra}. Le cas du routeur embarqué l'illustre~: des vulnérabilités critiques ont été publiées pour la version de micrologiciel installée, et MATISA est tenue d'en informer ses clients et d'y remédier, bien que le composant ne soit pas de sa fabrication.
+
+\section{R21 et conformité de type}
+
+La R21 a obtenu plusieurs homologations, nécessaires à sa vente et à son exploitation dans différents pays. Ces homologations portent sur une configuration de référence, dite \emph{de type}~: toute modification significative de la machine peut imposer de répéter des essais longs et coûteux.
+
+MATISA souhaite donc atteindre la conformité au \gls{cra} en modifiant le moins possible la machine. Cette contrainte oriente directement les mitigations envisageables~: les mesures organisationnelles, de configuration ou de mise à jour sont à privilégier par rapport au remplacement de composants ou à la modification de l'architecture. Les capacités limitées de certains composants restreignent en outre les mesures techniques applicables.
+
+\section{Localisation des machines}
+
+Une fois chez le client, les machines sont régulièrement déplacées d'un chantier à l'autre. Lors d'un déplacement, il est fréquent qu'elles soient intégrées à un train de marchandises et stationnent dans des gares de triage, où elles se retrouvent sans surveillance.
+
+La protection physique repose sur des moyens simples~: la cabine se ferme avec une clé classique, identique d'une machine à l'autre, et ses portes peuvent recevoir un cadenas~; les armoires électriques s'ouvrent avec une clé carrée, la même sur toute la machine~; les boîtiers extérieurs sont fermés par des vis. L'accès physique par un tiers doit donc être considéré comme un scénario réaliste, à distinguer de l'accès par le personnel qui exploite habituellement la machine.
+
+\section{Précédents}
+
+MATISA a subi une cyberattaque en 2021--2022. Celle-ci a touché des sauvegardes contenant des données issues des machines, sans atteindre les machines elles-mêmes\cite{csi_kickoff_2026}. Aucun incident affectant directement une machine en exploitation n'a été rapporté.

@@ -1,0 +1,39 @@
+\section{Modélisation des flux de données}
+
+Le diagramme des flux de données (\emph{Data Flow Diagram}, DFD)
+représente les échanges entre les composants de la régaleuse R21.
+Il identifie les processus, les interfaces, les stockages de données
+et les flux qui les relient. Le périmètre couvre la machine après
+assemblage, en exploitation et en maintenance. Le serveur VPN et
+le MCO figurent sur le diagramme pour situer les échanges externes
+au niveau du routeur embarqué.
+
+Le DFD et le tableau Excel des flux présenté au chapitre
+\emph{Données traitées} se complètent. Le diagramme montre quels
+éléments échangent des données. Le tableau précise, pour chaque
+flux, son sens, le protocole utilisé et la nature des données
+transportées. Les identifiants des flux permettent de retrouver
+leur description dans le tableau et de rattacher les menaces
+STRIDE aux échanges concernés.
+
+\section{Évolution du diagramme}
+
+La première version du DFD s'appuie principalement sur le schéma
+d'architecture logique de la machine 47104 transmis par MATISA
+(figure~\ref{fig:arch-logique-matisa}). Les échanges avec MATISA
+ont permis d'ajuster la représentation de certains flux, notamment
+leur sens et les interfaces qu'ils relient. Les versions v1 et v2
+sont présentées en annexe~\ref{ann:dfd-r21-versions},
+aux figures~\ref{fig:dfd-r21-v1} et~\ref{fig:dfd-r21-v2}.
+
+\section{Revue et version retenue}
+
+La version~3 du DFD, retenue en accord avec MATISA, sert de référence
+pour l'analyse STRIDE (figure~\ref{fig:dfd-r21-v3}).
+
+\begin{figure}[htbp]
+  \centering
+  \includesvg[width=\linewidth,inkscapelatex=false]{images/DFD_v3.drawio.svg}
+  \caption{Version~3 du diagramme des flux de données de la R21.}
+  \label{fig:dfd-r21-v3}
+\end{figure}

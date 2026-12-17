@@ -1,0 +1,70 @@
+Cette annexe présente l'inventaire détaillé des flux de données de la R21, sur lequel reposent le groupement et la classification du chapitre~\ref{chap:donnees}. Les flux sont numérotés comme dans le \gls{dfd} (chapitre~\ref{chap:dfd}). Le numéro F04 n'est pas attribué~; les flux F12a et F12b, qui désignent les interactions de l'opérateur avec les écrans, ne transportent pas de données sur un réseau et ne figurent pas dans l'inventaire.
+
+\section{Caractéristiques des flux}
+
+Le tableau~\ref{tab:ann-flux} indique, pour chaque flux, ses extrémités, son mode d'accès et les groupes fonctionnels auxquels il appartient (G1 à G6, tableau~\ref{tab:groupement}). Les données échangées et le chiffrement de chaque flux sont donnés au tableau~\ref{tab:ciat}.
+
+{\small
+\begin{longtable}{l>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{1.7cm}}
+\caption{Inventaire des flux~: extrémités, mode d'accès et groupes.}\label{tab:ann-flux}\\
+\hline
+Flux & Source & Destination & Sens et mode d'accès & Groupes\\
+\hline
+\endfirsthead
+\hline
+Flux & Source & Destination & Sens et mode d'accès & Groupes\\
+\hline
+\endhead
+\hline
+\endfoot
+F01  & MEDAL~RT & NetModule NB3701 & Envoi des données de l'enregistreur vers le routeur & G1, G2\\
+F02a & NetModule NB3701 & MCO (AWS) & Bidirectionnel~; envoi des données vers le MCO, consultation selon les droits des utilisateurs & G1, G2, G5\\
+F02b & NetModule NB3701 & Serveur \gls{vpn} & Bidirectionnel~; télémaintenance activée par l'opérateur. Des communications entre machines sont possibles lorsque leurs routeurs sont rattachés au même espace \gls{vpn} & G1, G2, G5\\
+F03a & \gls{lidar} \gls{ods} & PFC~200 \gls{ods} & Des détecteurs vers l'automate~; lecture seule & G2, G5\\
+F03b & PFC~200 \gls{ods} & Selectron CPU~833TG & De l'automate \gls{ods} vers l'automate de travail~; lecture seule & G2, G5\\
+F05  & Selectron CPU~833TG & MEDAL~RT & Lecture par l'enregistreur~; tables en lecture seule et en lecture/écriture & G2, G5\\
+F06  & Automate moteur PFC~200 & MEDAL~RT & Lecture par l'enregistreur~; tables en lecture seule et en lecture/écriture & G2, G6\\
+F07  & HIMA F35 & Selectron CPU~833TG & Registres consultés en lecture seule des deux côtés & G3, G4\\
+F08  & Automate moteur PFC~200 & Selectron CPU~833TG & Lecture seule par l'automate de travail, qui relaie les données vers l'écran & G2, G6\\
+F09a & E/S de sécurité & HIMA F35 & Bidirectionnel~; aucun échange direct entre les E/S et les écrans & G3\\
+F09b & Écrans de sécurité & HIMA F35 & Bidirectionnel~; accès contrôlé par l'automate de sécurité & G2, G3, G5\\
+F10a & E/S déportées WAGO & Selectron CPU~833TG & Bidirectionnel~; tables en lecture seule et en lecture/écriture & G4\\
+F10b & \gls{hmi} de travail & Selectron CPU~833TG & Bidirectionnel~; accès contrôlé par l'automate de travail, aucun échange direct entre les écrans et les E/S & G2, G4, G5\\
+F11  & \gls{ecu} moteur & Automate moteur PFC~200 & Bidirectionnel~; données du moteur principalement de l'\gls{ecu} vers l'automate & G6\\
+\end{longtable}
+}
+
+\clearpage
+\section{Justification de la classification}
+
+Le tableau~\ref{tab:ann-ciat} reprend les notes \gls{ciat} de chaque flux (échelle de 0 à 3, chapitre~\ref{chap:donnees}) et la justification retenue.
+
+{\small
+\begin{longtable}{lcccc>{\raggedright\arraybackslash}p{10.6cm}}
+\caption{Justification des notes \gls{ciat} par flux.}\label{tab:ann-ciat}\\
+\hline
+Flux & C & I & A & T & Justification\\
+\hline
+\endfirsthead
+\hline
+Flux & C & I & A & T & Justification\\
+\hline
+\endhead
+\hline
+\endfoot
+F01  & 1 & 2 & 1 & 2 & Données techniques historisées. Une interruption retarde seulement l'export. La source et l'horodatage doivent rester identifiables.\\
+F02a & 2 & 2 & 2 & 2 & La localisation et la télémétrie sont exposées hors de la machine. Ces données servent à la maintenance, mais une interruption temporaire ne bloque pas la machine.\\
+F02b & 2 & 2 & 2 & 2 & Les sessions de télémaintenance transitent hors de la machine. Une interruption temporaire retarde l'intervention, sans bloquer la machine.\\
+F03a & 1 & 3 & 3 & 2 & Une mesure altérée ou indisponible peut empêcher ou retarder la détection d'une personne. Les détections, les défauts et les pertes de communication doivent pouvoir être retracés.\\
+F03b & 1 & 3 & 3 & 2 & Une indication incorrecte ou absente peut empêcher ou retarder le signalement d'un obstacle au pilote. Les changements d'état et les défauts doivent pouvoir être retracés.\\
+F05  & 1 & 2 & 1 & 2 & Données de production et de maintenance. Leur altération fausse les analyses, mais leur absence temporaire ne perturbe pas le fonctionnement de l'automate.\\
+F06  & 1 & 2 & 1 & 2 & Données utilisées pour l'historique et le diagnostic. L'intégrité et l'origine des valeurs importent, mais le moteur fonctionne sans l'enregistreur.\\
+F07  & 1 & 2 & 2 & 2 & Données utilisées pour la supervision. Leur altération ou leur indisponibilité peut masquer un avertissement ou gêner le diagnostic, sans influencer la logique des deux automates.\\
+F08  & 1 & 2 & 2 & 2 & Données affichées à l'écran, non utilisées par la logique de l'automate de travail. Une erreur peut tromper l'opérateur, sans commander directement la machine.\\
+F09a & 1 & 3 & 3 & 2 & Les données de sécurité doivent être exactes et disponibles. La traçabilité porte sur les événements significatifs, non sur chaque valeur cyclique.\\
+F09b & 1 & 3 & 3 & 2 & Les acquittements et les réarmements doivent pouvoir être attribués à une interface ou à un utilisateur.\\
+F10a & 1 & 3 & 3 & 2 & Ces données commandent ou conditionnent le travail. Les défauts et les pertes doivent être enregistrés, sans historiser chaque échange cyclique.\\
+F10b & 1 & 2 & 2 & 2 & Flux d'affichage uniquement. Une donnée fausse ou absente peut gêner l'opérateur, mais aucune consigne ne remonte vers l'automate.\\
+F11  & 1 & 2 & 1 & 2 & Données utilisées pour le diagnostic et l'affichage. Leur perte ne modifie pas la logique de commande du moteur ni celle du travail.\\
+\end{longtable}
+}

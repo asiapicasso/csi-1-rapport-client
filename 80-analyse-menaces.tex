@@ -1,0 +1,58 @@
+\section{menaces}
+\todo[author=Gaby,inline]{Liste des menace identifié}
+\todo[author=Gaby,inline]{Liste des menace gardée pour la suites}
+\todo[author=Gaby,inline]{Liste avec l'analyse et l'exposition + la vulnérabilité}
+\todo[author=Gaby,inline]{Liste des menaces gardée pour la suites (bis)}
+\section{risques}
+\todo[author=Gaby,inline]{Liste de risques}
+\todo[author=Gaby,inline]{Impacte des menace par risques}
+
+% NB faire une intro de l'accès physique de la machine, clé et machine non surveillée
+
+\subsection{Menaces à l'échelle de la R21}
+\label{sec:menaces-transversales}
+
+Le DFD (chapitre~\ref{chap:dfd}) décrit les échanges fonctionnels
+entre les composants. Les possibilités d'accès depuis chaque segment
+dépendent aussi de la topologie Ethernet, du routage et des règles
+de filtrage effectivement appliquées. Le schéma physique
+(chapitre~\ref{chap:infra}) montre que le routeur et plusieurs
+équipements de travail, de supervision et de sécurité sont raccordés
+au même commutateur principal.
+
+Le seuil de vraisemblance peut écarter, avant l'évaluation de leur
+impact, des scénarios qui exigent un accès local ou une compromission
+préalable. Les scénarios suivants complètent la cotation STRIDE
+en tenant compte des conditions d'accès à la machine, des conséquences
+d'une propagation entre équipements et de l'évolution des
+vulnérabilités pendant l'exploitation.
+
+\begin{itemize}
+  \item \textbf{Accès physique aux équipements embarqués.}
+  L'accès à une armoire ou à un raccordement de maintenance peut donner
+  accès à des équipements et à des interfaces du réseau interne.
+  La mesure proposée combine la surveillance des lieux de stationnement,
+  y compris les hangars, et la gestion de clés propres à chaque machine.
+
+  \item \textbf{Exposition à de nouvelles vulnérabilités en exploitation.}
+  Une vulnérabilité découverte après la mise en service peut affecter
+  un équipement ou une dépendance logicielle. La mesure proposée
+  consiste à tenir à jour l'inventaire des matériels, des firmwares
+  et des dépendances, à suivre les avis des fabricants et à informer
+  les clients concernés lorsqu'un correctif ou une mesure provisoire
+  est nécessaire.
+
+  \item \textbf{Propagation depuis un accès distant vers les fonctions
+  de sécurité.}
+  La compromission du routeur NetModule ou d'un accès de maintenance
+  VPN pourrait permettre d'atteindre d'autres équipements embarqués,
+  selon la segmentation effectivement déployée. La mesure proposée
+  consiste à placer le HIMA F35 et les équipements de sécurité
+  associés sur un réseau dédié, sans accès direct depuis le VPN
+  ou le réseau de maintenance distant. Les remontées d'état
+  nécessaires vers l'automate de travail, notamment via
+  \texttt{F07}, peuvent être conservées au travers d'une interface
+  filtrée indépendante du routeur. Il convient de vérifier que
+  l'indisponibilité de cette interface ou du VPN préserve
+  le fonctionnement des fonctions de sécurité.
+\end{itemize}
